@@ -12,7 +12,7 @@ def cancel_order(track):
     )
 
 
-class TestOrderCreate:
+class TestOrders:
     @pytest.mark.parametrize("color", [["BLACK"], ["GRAY"], ["GRAY", "BLACK"]])
     def test_create_order_with_color(self, color):
         new_order_data = {
@@ -47,3 +47,10 @@ class TestOrderCreate:
         assert response.status_code == 201
         assert "track" in response.json()
         cancel_order(response.json()["track"])
+
+    def test_order_list_returns_orders(self):
+            response = requests.get(BASE_URL, verify=False)
+            assert response.status_code == 200
+            assert "orders" in response.json()
+            assert isinstance(response.json()["orders"], list)
+       
