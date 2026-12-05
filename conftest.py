@@ -2,9 +2,7 @@ import pytest
 import requests
 
 from new_user import delete_user, generate_random_string
-
-
-COURIER_URL = "https://qa-scooter.education-services.ru/api/v1/courier"
+from urls import COURIER_URL
 
 
 @pytest.fixture

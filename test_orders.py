@@ -1,12 +1,12 @@
 import pytest
 import requests
 import allure
+from urls import ORDERS_URL
 
-BASE_URL = "https://qa-scooter.education-services.ru/api/v1/orders"
 
 def cancel_order(track):
     requests.put(
-        f"{BASE_URL}/cancel",
+        f"{ORDERS_URL}/cancel",
         params={"track": track},
         verify=False,
     )
@@ -27,7 +27,7 @@ class TestOrders:
             "comment": "комментарий",
             "color": color,
         }
-        response = requests.post(BASE_URL, json=new_order_data, verify=False)
+        response = requests.post(ORDERS_URL, json=new_order_data, verify=False)
 
         assert response.status_code == 201
         assert "track" in response.json()
@@ -45,14 +45,14 @@ class TestOrders:
             "deliveryDate": "2027-12-12",
             "comment": "комментарий",
         }
-        response = requests.post(BASE_URL, json=new_order_data, verify=False)
+        response = requests.post(ORDERS_URL, json=new_order_data, verify=False)
         assert response.status_code == 201
         assert "track" in response.json()
         cancel_order(response.json()["track"])
 
     @allure.title("Тест запроса заказов")
     def test_order_list_returns_orders(self):
-        response = requests.get(BASE_URL, verify=False)
+        response = requests.get(ORDERS_URL, verify=False)
         assert response.status_code == 200
         assert "orders" in response.json()
         assert isinstance(response.json()["orders"], list)
